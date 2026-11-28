@@ -1,0 +1,2 @@
+/* © 2026 Benjamin Sanchez. All rights reserved. No licence is granted. The Inheritors v0.21. */
+noteFile();const ART={banners:{welcome:null,gameOver:null,handover:null,ages:{1:null,2:null,3:null,4:null},disasters:{}},kinds:{},cards:{},mapLayer:null,cityView:null,harvestSpot:null,dice:{traits:{might:"#9e2b25",craft:"#b5662a",lore:"#44508f",trade:"#2a7c78",harvest:"#5d7f2e",kinship:"#a8566a",order:"#6a4a86"},disaster:"#4a1512",hazard:"#b07d16",raid:"#555b63",harvestRoll:"#c99a1c",other:"#7a5a2e",bone:"#f3e8cf",ink:"#24170e"}};
