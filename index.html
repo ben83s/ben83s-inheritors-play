@@ -148,6 +148,10 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid va
 .pv-mark.pv-loyal{color:#b6e08f}.pv-mark.pv-restless{color:#ffd166}.pv-mark.pv-rebellious{color:#ff7a5c}
 /* v0.16: the homeland, your whole world of the last age as one region of a jump map (game/jump.js) */
 .cell.homeland::before{content:"";position:absolute;inset:6%;border:2px double rgba(232,179,58,.85);border-radius:2px;pointer-events:none;z-index:2}
+.pull-band{position:absolute;overflow:hidden;pointer-events:none;will-change:transform}   /* v0.22-r: the new land pushing in from the sides at a new age (game/pullback.js) */
+.pull-band>canvas{position:absolute;inset:0;width:100%;height:100%}
+.pulling .labels,.pulling .leaders{opacity:0}
+.labels,.leaders{transition:opacity .3s ease-out}
 .jump-old{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:repeat(var(--d,16),1fr);grid-template-rows:repeat(var(--d,16),1fr);transform-origin:0 0;pointer-events:none;box-shadow:0 0 0 2px rgba(232,179,58,.9)}
 .cell.picked{outline:2px solid var(--bone);outline-offset:-2px;z-index:1}
 .mark{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(14px,3.2vw,30px);line-height:1;pointer-events:none;text-shadow:0 2px 3px rgba(0,0,0,.7);z-index:1;transform:scale(var(--inv))}
@@ -333,6 +337,8 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid va
 .chip.mem{border-color:rgba(211,155,60,.5)}
 .chip.mem.build{border-style:solid;border-color:rgba(122,170,110,.7)}
 .chip.mem.faded{opacity:.55}
+button.chip.has-pop{font:inherit;font-size:11.5px;cursor:pointer;text-decoration:underline dotted rgba(241,194,108,.5);text-underline-offset:3px}   /* v0.22-o: a chip with a pop-up */
+button.chip.has-pop:hover{border-color:var(--ochre)}
 .chip .lapse{color:var(--muted)}   /* v0.17: a build in its last age */
 .end-one{margin:0;font-size:13px;color:var(--muted)}
 .end-one b{color:var(--bone);font-weight:500}
@@ -368,6 +374,30 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid va
 .art{height:110px;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 40%,#1a1610),#14110c);display:flex;align-items:flex-end;padding:14px 18px;border-bottom:2px solid var(--k);overflow:hidden}
 .art .glyph{position:absolute;right:22px;top:6px;font-size:84px;line-height:1;color:color-mix(in srgb,var(--k) 55%,transparent)}
 .art .kind{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);background:rgba(0,0,0,.45);padding:3px 8px;border-radius:3px;position:relative}
+/* v0.22: a banner (game/banners.js) in place of the band: Ben's 4:1, cropped from the middle on a narrow window */
+.art.banner{height:auto;aspect-ratio:4/1;max-height:200px;min-height:112px;padding:10px 14px;background:#14110c;align-items:flex-start}
+.art.banner .banner-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.art.banner .kind{z-index:1}
+/* v0.22-f: a card's header (game/banners.js, cardHeaderHTML): slimmer than a banner, 6 to 1, so the options stay in view on a phone */
+/* v0.22-f: the age's frame round a big window (game/banners.js, frameStyle): a coloured edge, a thin rule inside it and a
+   small mark in each corner, drawn over the window so the picture at the top sits inside the frame too */
+.card.framed{position:relative;border:2px solid var(--frame)}
+.card.framed::after{content:'';position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--frame) 55%,transparent);border-radius:5px;pointer-events:none;z-index:3;
+  background:var(--c1) top left/22px no-repeat,var(--c2) top right/22px no-repeat,var(--c3) bottom left/22px no-repeat,var(--c4) bottom right/22px no-repeat}
+.card.framed .art{padding-left:28px;padding-top:10px}   /* the label clears the corner mark */
+/* v0.22-o: the map's frame, the windows' style a little finer: the marks sit in the board's padding, over nothing they hide */
+.board.framed{border:3px solid var(--frame)}   /* v0.22-r: bolder (Ben): a 3 px edge, a stronger rule and 20 px marks, was 2, 55% and 16 */
+.board.framed::after{content:'';position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--frame) 80%,transparent);border-radius:4px;pointer-events:none;z-index:5;
+  background:var(--c1) top left/20px no-repeat,var(--c2) top right/20px no-repeat,var(--c3) bottom left/20px no-repeat,var(--c4) bottom right/20px no-repeat}
+.art.card-head{aspect-ratio:6/1;min-height:64px;max-height:110px;padding:8px 12px}
+.art.card-head .head-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;line-height:0}
+.art.card-head .head-icon svg.res{width:clamp(34px,7vw,52px);height:clamp(34px,7vw,52px);margin:0;opacity:1}
+/* v0.22: the trait strips on Help's Traits page */
+.help-strips{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.help-strips .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.strip-fig{margin:0}
+.strip-fig img{display:block;width:100%;aspect-ratio:4/1;object-fit:cover;border-radius:4px}
+.strip-fig figcaption{font-size:12px;color:var(--muted);margin-top:2px}
 .cbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
 .cbody h3{margin:0;font-family:var(--f-display);font-size:30px;line-height:1.05;font-weight:400;text-wrap:balance}
 .cbody h4{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -408,6 +438,7 @@ button.opt:hover:not(:disabled){border-color:var(--ochre)}
 .dice-pair .d10{width:56px;height:56px}
 .dice .vs{font-size:14px;color:var(--muted)}
 .dice .verdict{font-family:var(--f-display);font-size:24px;color:var(--bone)}
+.dice .verdict.good{color:#9cc46a}.dice .verdict.bad{color:#e2705a}   /* v0.22-e (Ben): success green, failure red */
 .outcome{margin:0;font-size:16px;max-width:64ch}
 .effects{display:flex;flex-wrap:wrap;gap:6px}
 .eff{font-family:var(--f-mono);font-size:12px;padding:3px 8px;border-radius:3px;background:var(--table);border:1px solid var(--line-2)}
@@ -655,8 +686,11 @@ body.full-sums .opt .why-t{display:none}
 .helpwin.phone.reading .help-toc{display:none}
 .helpwin.phone:not(.reading) .help-page{display:none}
 .help-back{margin-bottom:10px}
-.tn-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:help;text-align:left}
+.tn-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .tn-link:hover{color:var(--ochre-hi);text-decoration:underline dotted}
+.pos-pop{background:none;border:0;padding:0;font:inherit;cursor:pointer;vertical-align:middle}   /* v0.22-q: the place badge opens a pop-up */
+.pos-pop:hover .pos-badge{outline:1px solid var(--ochre);outline-offset:1px}
+.world-chips{margin:0 0 10px}
 #turn-k .step{cursor:help}
 
 /* v0.19 build chat 2: the age opening, the disaster window and the handover */
@@ -678,6 +712,39 @@ body.full-sums .opt .why-t{display:none}
 .welcome .how{font-size:15px}
 .seedfold .seedrow{margin:8px 0 4px}
 @media (max-width:700px){.handover .newtitle{font-size:30px} .cchip{white-space:normal}}
+/* v0.22-n: the introduction (game/intro.js). Over everything, the error box included, while it plays. */
+.intro-start{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.intro-start button{width:84px;height:84px;border-radius:50%;background:transparent;border:2px solid var(--ochre);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:intro-breathe 2.4s ease-in-out infinite}
+.intro-start svg{width:30px;height:30px;margin-left:5px}
+@keyframes intro-breathe{50%{box-shadow:0 0 26px rgba(241,194,108,.35)}}
+.intro{position:fixed;inset:0;z-index:95;background:var(--bg);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.intro-scene{position:absolute;left:0;right:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+.intro-layer{position:absolute;inset:0;opacity:0}
+.intro-layer svg{width:100%;height:100%;display:block}
+.intro-night{position:absolute;inset:0;z-index:5;background:#0a0c18;opacity:1;pointer-events:none}
+.intro-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.intro-skip{position:absolute;left:0;right:0;bottom:max(22px,4vh);text-align:center;font-size:15px;letter-spacing:.22em;color:var(--muted);opacity:0;transition:opacity 1.2s}
+.intro-skip.show{opacity:.75;animation:intro-pulse 3s ease-in-out infinite}
+@keyframes intro-pulse{50%{opacity:.4}}
+.intro-fade{position:fixed;inset:0;z-index:97;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .5s}
+
+/* v0.22-n: the tour's pointers (game/tour.js). In page pixels, so they scroll with the page; under the windows. */
+.tour{position:absolute;left:0;top:0;z-index:40;pointer-events:none;overflow:hidden}
+.tour-svg{position:absolute;left:0;top:0;overflow:visible}
+.tour-ring{fill:none;stroke:var(--ochre-hi);stroke-width:2.5;filter:drop-shadow(0 0 6px rgba(241,194,108,.85));animation:tour-pulse 1.8s ease-in-out infinite}
+@keyframes tour-pulse{50%{stroke-width:4;filter:drop-shadow(0 0 12px rgba(241,194,108,1))}}
+.tour.used .tour-ring{animation:none;opacity:0;stroke-width:8;transition:opacity .35s,stroke-width .35s}
+.tour-link{fill:none;stroke:var(--ochre-hi);stroke-width:2;stroke-dasharray:6 7;opacity:0;transition:opacity .4s;animation:tour-flow 1s linear infinite}
+.tour-link.show{opacity:.85}
+.tour.used .tour-link{opacity:0}
+@keyframes tour-flow{to{stroke-dashoffset:-13}}
+.tour-note{position:absolute;padding:6px 12px;border-radius:14px;background:#1a160f;border:1.5px solid var(--ochre);color:var(--bone);font-size:15px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .5s,transform .5s;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.tour-note.show{opacity:1;transform:none}
+.tour.used .tour-note{opacity:0}
+@media (prefers-reduced-motion: reduce){.tour-ring,.tour-link,.intro-skip.show,.intro-start button{animation:none}}
+.mp-tour{align-self:flex-start;font-size:13px}
 </style>
 
 <div class="problems" id="problems" hidden></div>
@@ -722,7 +789,6 @@ body.full-sums .opt .why-t{display:none}
       <section class="sec hand-sec">
         <h2><span>This generation</span><span id="hand-note">Play one card</span></h2>
         <div class="hand" id="hand"></div>
-        <p class="hint" id="hand-hint"></p>
       </section>
       <nav class="tabs" role="tablist" aria-label="Your people and the world">
         <button type="button" role="tab" data-tab="people">People</button><button type="button" role="tab" data-tab="world">World</button><button type="button" role="tab" data-tab="end">Age's end</button><button type="button" role="tab" data-tab="chron">Chronicle</button>
@@ -747,6 +813,7 @@ body.full-sums .opt .why-t{display:none}
       <section class="sec tab-panel" data-tab="world">
         <button type="button" class="fold-h" aria-expanded="false"><span>World</span></button>
         <div class="fold-b">
+          <div class="chips-row world-chips" id="world-chips" hidden></div>
           <p class="hint" id="world-empty"></p>
           <details class="powers" id="powers" hidden></details>
           <details class="powers provinces" id="provinces" hidden></details>
@@ -783,13 +850,14 @@ body.full-sums .opt .why-t{display:none}
   <div class="music-panel" id="music-panel" role="group" aria-label="All settings" hidden>
     <fieldset class="mp-set"><legend>Music tone</legend><div class="mp-tones" id="mp-tones"></div></fieldset>
     <label class="mp-row"><input type="checkbox" id="mp-smooth"><b>Smoother</b><span>Softens the harsh edges and keeps the retro feel</span></label>
+    <button class="linkbtn mp-tour" id="mp-tour" type="button">Show the pointers again</button>
   </div>
   <button class="m-item" id="m-export" type="button">Export save</button>
   <button class="m-item" id="m-import" type="button">Import save</button>
   <input type="file" id="import-file" accept=".json,application/json,text/plain" hidden>
   <button class="m-item m-new" id="m-save" type="button">Save and exit</button>
   <button class="m-item" id="btn-newgame" type="button">New game</button>
-  <div class="menu-foot"><span class="seed" id="menu-seed"></span><span id="seed-show" hidden></span><span id="brand-name" hidden>The Inheritors</span><small class="proto">Prototype v0.21-g</small><span id="menu-copy"></span></div>
+  <div class="menu-foot"><span class="seed" id="menu-seed"></span><span id="seed-show" hidden></span><span id="brand-name" hidden>The Inheritors</span><small class="proto">Prototype v0.22-s</small><span id="menu-copy"></span></div>
 </nav>
 <div class="popup" id="popup" role="dialog" aria-live="polite" tabindex="-1" hidden></div>
 <div class="citywin" id="citywin" role="dialog" aria-modal="true" aria-labelledby="city-title" hidden>
@@ -807,6 +875,19 @@ body.full-sums .opt .why-t{display:none}
 </div>
 
 <div class="overlay" id="overlay" hidden><div id="modal"></div></div>
+
+<!-- v0.22-n: the tour's rings and note (game/tour.js), over the page and under the windows; they never take a tap -->
+<div class="tour" id="tour" aria-hidden="true" hidden></div>
+
+<!-- v0.22-n: the introduction (game/intro.js, its script in content/intro.js). A wordless play button first, so the
+     browser lets the music play; then the pictures, with the skip line the only words. -->
+<div class="intro-start" id="intro-start" hidden><button type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="#f1c26c"/></svg></button></div>
+<div class="intro" id="intro" hidden>
+  <div class="intro-scene" id="intro-scene"><div class="intro-layer" id="intro-l0"></div><div class="intro-layer" id="intro-l1"></div><div class="intro-night" id="intro-night"></div></div>
+  <canvas class="intro-fx" id="intro-fx"></canvas>
+  <div class="intro-skip" id="intro-skip"></div>
+</div>
+<div class="intro-fade" id="intro-fade"></div>
 
 <div class="missing" id="missing" hidden>
   <!-- v0.21 (B17): one of three messages shows. startupCheck() in game/errors.js picks it; the last script below
@@ -852,6 +933,9 @@ body.full-sums .opt .why-t{display:none}
 <script charset="utf-8" src="content/art.js"></script>
 <script charset="utf-8" src="content/tileart.js"></script>
 <script charset="utf-8" src="content/cityart.js"></script>
+<script charset="utf-8" src="content/bannerart.js"></script>
+<script charset="utf-8" src="content/headerart.js"></script>
+<script charset="utf-8" src="content/intro.js"></script>
 <script charset="utf-8" src="game/rules.js"></script>
 <script charset="utf-8" src="game/common.js"></script>
 <script charset="utf-8" src="game/sound.js"></script>
@@ -861,7 +945,9 @@ body.full-sums .opt .why-t{display:none}
 <script charset="utf-8" src="game/live.js"></script>
 <script charset="utf-8" src="game/builds.js"></script>
 <script charset="utf-8" src="game/cityview.js"></script>
+<script charset="utf-8" src="game/banners.js"></script>
 <script charset="utf-8" src="game/jump.js"></script>
+<script charset="utf-8" src="game/pullback.js"></script>
 <script charset="utf-8" src="game/score.js"></script>
 <script charset="utf-8" src="game/economy.js"></script>
 <script charset="utf-8" src="game/works.js"></script>
@@ -880,6 +966,8 @@ body.full-sums .opt .why-t{display:none}
 <script charset="utf-8" src="game/dice.js"></script>
 <script charset="utf-8" src="game/daylight.js"></script>
 <script charset="utf-8" src="game/welcome.js"></script>
+<script charset="utf-8" src="game/intro.js"></script>
+<script charset="utf-8" src="game/tour.js"></script>
 <script charset="utf-8" src="game/bench.js"></script>
 <script charset="utf-8" src="game/boot.js"></script>
 <script>
